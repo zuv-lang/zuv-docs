@@ -37,7 +37,7 @@ main {
 
 ## Documentation map
 
-- **Getting Started**: Installation & CLI, Quick Start
+- **Getting Started**: Installation, Build from Source, Quick Start
 - **Language**: Language Tour, Types & Operators, Functions & Generics, Memory Safety, Error Handling & Meta, Concurrency & Async
 - **Deep Dive**: Syntax & Scoping, Comments & Logging, Numbers & BigInt, Strings & Templates, Arrays, Conditions, Pattern Matching (`sw`), Loops & Iteration, Objects & `obj` Types, Destructuring/Spread/Rest, Globals (`glb`), Operators & Precedence
 - **Ecosystem**: Modules & C FFI

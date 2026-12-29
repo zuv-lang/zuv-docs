@@ -1,30 +1,70 @@
 ---
 title: Installation
-description: Install or build Zuv and use the zuv CLI to run, check, test, and compile projects.
+description: Download zuv-windows-x64.zip from GitHub Releases, extract zuv.exe and lld-link.exe, and add Zuv to your PATH on Windows.
 group: Getting Started
 ---
 
 # Installation
 
-Clone the Zuv repository and build the compiler, or add a prebuilt `zuv` binary directory to your `PATH`.
+Download the prebuilt release archive from [GitHub Releases](https://github.com/zuv-lang/zuv/releases).
 
-## Get the source
+## 1. Download and extract
 
-```bash
-git clone https://github.com/zuv-lang/zuv.git
-cd zuv
+Download **`zuv-windows-x64.zip`** from **[github.com/zuv-lang/zuv/releases](https://github.com/zuv-lang/zuv/releases)**.
+
+The archive contains two files:
+
+- `zuv.exe` — the Zuv compiler and CLI
+- `lld-link.exe` — the LLVM linker used to emit native executables and shared libraries
+
+You can run both files directly from the extracted folder (`.\zuv.exe run main.zv`), **or** install them into the default location so `zuv` works from any terminal:
+
+```text
+C:\Users\<username>\zuv\bin\
+├── zuv.exe
+└── lld-link.exe
 ```
 
-## Repository layout
+*(Replace `<username>` with your Windows username, or use `%USERPROFILE%\zuv\bin`.)*
 
-- `src/bootstrap/` — Self-hosting Zuv compiler source (`parser/`, `checker/`, `diagnostics.zv`, and related modules)
-- `src/BorrowChecker.cpp`, `src/Diagnostics.cpp` — C++ bootstrap components
-- `tests/` — Automated `*.test.zv` language, stdlib, FFI, concurrency, and diagnostic tests
-- `docs/` — CLI reference, error code guide, importing libraries, shared libraries, and language guide
+## 2. Add `zuv\bin` to your `PATH`
+
+### Option A: PowerShell (recommended)
+
+Create the folder (if it does not exist), copy both extracted files there, and add it persistently to your User `PATH`:
+
+```powershell
+# Create the install directory
+New-Item -ItemType Directory -Force -Path "$HOME\zuv\bin"
+
+# Copy zuv.exe and lld-link.exe from the extracted zip folder
+Copy-Item .\zuv.exe, .\lld-link.exe "$HOME\zuv\bin" -Force
+
+# Add to User PATH persistently (avoids duplicate entries)
+$bin = "$HOME\zuv\bin"
+$current = [Environment]::GetEnvironmentVariable("Path", "User")
+if (($current -split ';') -notcontains $bin) {
+    [Environment]::SetEnvironmentVariable("Path", "$current;$bin", "User")
+}
+```
+
+### Option B: Windows Settings GUI
+
+1. Press `Win + R`, type `sysdm.cpl`, and press **Enter**.
+2. Open the **Advanced** tab and click **Environment Variables...**.
+3. Under **User variables**, select `Path` and click **Edit...**.
+4. Click **New** and add `C:\Users\<username>\zuv\bin`.
+5. Click **OK** to save and restart your terminal.
+
+## 3. Verify installation
+
+Open a new PowerShell or Command Prompt window and run:
+
+```powershell
+zuv --help
+```
 
 ## CLI commands
-
-The `zuv` CLI supports compiling, running, checking, and testing Zuv source files:
 
 | Command | Usage | Description | Status |
 | :--- | :--- | :--- | :--- |
@@ -34,9 +74,9 @@ The `zuv` CLI supports compiling, running, checking, and testing Zuv source file
 | `checkall` | `zuv checkall` | Batch-check all test files | Implemented |
 | `test` | `zuv test [filter]` | Run automated `*.test.zv` test suites | Implemented |
 | `verify` | `zuv verify` | Run the 19-stage self-hosting verification suite | Implemented |
-| `fmt` | `zuv fmt [file.zv]` | Auto-format indentation (4-space) | Partial |
+| `fmt` | `zuv fmt [file.zv]` | Auto-format indentation | Stub |
 | `init` | `zuv init [name]` | Scaffold `zuv.yml` and starter `src/main.zv` | Stub |
-| `lsp` | `zuv lsp` | Language Server Protocol over `stdin`/`stdout` | Planned |
+| `lsp` | `zuv lsp` | Language Server Protocol over `stdin`/`stdout` | Stub |
 
 ## `zuv build` flags
 
@@ -46,16 +86,10 @@ The `zuv` CLI supports compiling, running, checking, and testing Zuv source file
 | `--release, -r, -O3` | Enable `-O3` release optimizations |
 | `--cdylib, --lib` | Emit a shared dynamic library (`.dll` / `.so` / `.dylib`) with C exports |
 | `--emit-llvm, -S` | Emit textual LLVM IR (`output.ll`) |
-
-```bash
-zuv run src/main.zv
-zuv check src/main.zv
-zuv build src/main.zv --release -o my_app.exe
-zuv build math.zv --cdylib -o math.dll
-zuv test
-zuv checkall
-```
+| `--target <target>` | Cross-compile an object file (e.g. `linux-x64`, `linux-arm64`, `macos-arm64`) |
 
 ## Editor support
 
-Install the Zuv VS Code extension (`zuv-lang.vscode-zuv`) from `zuv-lang/zuv-tools` for `.zv` syntax highlighting and editor integration.
+Install the [Zuv VS Code Extension](https://marketplace.visualstudio.com/items?itemName=zuv-lang.vscode-zuv) from the Visual Studio Marketplace for `.zv` syntax highlighting.
+
+Want to compile the self-hosting compiler yourself? See [Build from Source](/docs/build-from-source/).
