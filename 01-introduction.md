@@ -6,33 +6,38 @@ group: Getting Started
 
 # Introduction
 
-**Zuv** (`.zv`) is a modern, high-performance, statically typed compiled language built on top of LLVM.
-It is designed around a single motive: strip away unnecessary syntax and ceremony so you can express
-logic as quickly and naturally as sending a text message.
+**Zuv** is a statically typed, LLVM-compiled programming language with parenthesis-free syntax, compile-time ownership and borrow checking, native OS threads, async/await with promises, C FFI, and metaprogramming.
 
-> Typing code should feel as fast, direct, and natural as chatting on a social media app.
-
-```zuv
+```zv
 imp str, arr
+
+MAX_ITEMS = 100
 
 main {
     prnt "Welcome to Zuv!"
 
-    mut items = [10, 20]
+    items = [10, 20]
     items.push 30
     lg items.len
+
+    msg = "Hello World"
+    if msg.contains "World" {
+        lg msg.len
+    }
 }
 ```
 
 ## Why Zuv
 
-- **Zero unnecessary parentheses** — direct declarations (`add a, b { -> a + b }`) and direct calls (`factorial 5`).
-- **Minimalist keywords** — `prnt`, `mut`, `ret` / `->`, `obj`, `wh`, `fr`, `brk`, `cont`, `asc`, `awt`, `spn`, `jn`, `wrk`.
-- **Memory safety without GC** — a static borrow checker (`&` and `&mut`) with zero runtime latency.
-- **Blazing fast native code** — AOT compiled to optimized binaries through an in-process LLVM engine.
-- **100% pure self-hosting** — the compiler is written entirely in Zuv.
+- **Minimal syntax ceremony**: Direct assignments are mutable by default, `UPPER_CASE` names are constants, parentheses are optional on calls/conditions/functions, and `->` returns values.
+- **Static safety, zero GC**: Ownership and borrow checking (`&` and `&let`) catch invalid mutations and escapes at compile time, while `unsafe` blocks unlock raw pointers and manual memory control.
+- **Native machine code**: Compiles directly through LLVM-C and LLD into native executables or C-compatible shared libraries (`--cdylib`).
+- **Concurrency built in**: Multi-threaded work-stealing async (`asc` / `awt`), single-threaded event-loop coroutines (`@st` / `ascST`), first-class promises (`new Prm`, `Prm.all`, `Prm.race`, `Prm.allSettled`), OS threads (`wrk` / `spn` / `jn`), mutexes (`mtx`), channels (`chan`), and atomics (`atmc`).
+- **Systems & FFI ready**: Link static `.lib` and dynamic `.dll`/`.so`/`.dylib` libraries with `extern`, load symbols dynamically with `ffi`, export symbols with `pub extern "C"`, and use built-in `fs`, `os`, `net`, `dns`, `http`, `ipc`, `term`, `pty`, and `os/signal`.
 
-## Where to next
+## Documentation map
 
-Head to [Installation](/docs/installation) to build the compiler, then work through the
-[Language Tour](/docs/language-tour).
+- **Getting Started**: Installation & CLI, Quick Start
+- **Language**: Language Tour, Types & Operators, Functions & Generics, Memory Safety, Error Handling & Meta, Concurrency & Async
+- **Ecosystem**: Modules & C FFI, Standard Library & Systems
+- **Internals & Community**: Compiler Architecture & Diagnostics, Contributing

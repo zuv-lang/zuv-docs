@@ -1,59 +1,61 @@
 ---
 title: Installation
-description: Clone the Zuv repository and build the self-hosting compiler.
+description: Install or build Zuv and use the zuv CLI to run, check, test, and compile projects.
 group: Getting Started
 ---
 
 # Installation
 
-Zuv's compiler is written in pure Zuv and emits machine code through an in-process LLVM engine,
-so no external C toolchain invocation is required at link time.
+Clone the Zuv repository and build the compiler, or add a prebuilt `zuv` binary directory to your `PATH`.
 
 ## Get the source
 
 ```bash
-git clone https://github.com/zuv-lang/zuv
+git clone https://github.com/zuv-lang/zuv.git
 cd zuv
 ```
 
 ## Repository layout
 
-```text
-zuv/
-├── zuv.yml                 # Zuv project configuration
-├── src/
-│   ├── tokens.zv           # Token definitions and keyword map
-│   ├── lexer.zv            # Source tokenizer & scanner
-│   ├── parser.zv           # Recursive descent AST parser
-│   ├── checker.zv          # Borrow checker & safety validator
-│   ├── codegen.zv          # LLVM IR emitter
-│   ├── cli.zv              # Build and validation helpers
-│   └── main.zv             # Compiler entry point
-```
+- `src/bootstrap/` — Self-hosting Zuv compiler source (`parser/`, `checker/`, `diagnostics.zv`, and related modules)
+- `src/BorrowChecker.cpp`, `src/Diagnostics.cpp` — C++ bootstrap components
+- `tests/` — Automated `*.test.zv` language, stdlib, FFI, concurrency, and diagnostic tests
+- `docs/` — CLI reference, error code guide, importing libraries, shared libraries, and language guide
 
-## Build the self-hosting compiler
+## CLI commands
 
-The current entry point builds `src/main.zv` in release mode:
+The `zuv` CLI supports compiling, running, checking, and testing Zuv source files:
 
-```zuv
-imp str, arr, fs
-imp handleBuild, handleCheck frm cli
+| Command | Usage | Description | Status |
+| :--- | :--- | :--- | :--- |
+| `build` | `zuv build [file.zv]` | Compile into a native executable or shared library | Implemented |
+| `run` | `zuv run [file.zv]` | Compile and execute immediately (`zuv file.zv` shortcut) | Implemented |
+| `check` | `zuv check [file.zv]` | Fast syntax, type, and borrow check without linking | Implemented |
+| `checkall` | `zuv checkall` | Batch-check all test files | Implemented |
+| `test` | `zuv test [filter]` | Run automated `*.test.zv` test suites | Implemented |
+| `verify` | `zuv verify` | Run the 19-stage self-hosting verification suite | Implemented |
+| `fmt` | `zuv fmt [file.zv]` | Auto-format indentation (4-space) | Partial |
+| `init` | `zuv init [name]` | Scaffold `zuv.yml` and starter `src/main.zv` | Stub |
+| `lsp` | `zuv lsp` | Language Server Protocol over `stdin`/`stdout` | Planned |
 
-main {
-    handleBuild "src/main.zv", 1, 0
-}
-```
+## `zuv build` flags
 
-## Run the generated binary
+| Flag | Description |
+| :--- | :--- |
+| `-o, --output <file>` | Output filename (defaults to `output.exe` or `output.dll`) |
+| `--release, -r, -O3` | Enable `-O3` release optimizations |
+| `--cdylib, --lib` | Emit a shared dynamic library (`.dll` / `.so` / `.dylib`) with C exports |
+| `--emit-llvm, -S` | Emit textual LLVM IR (`output.ll`) |
 
 ```bash
-./output.exe
+zuv run src/main.zv
+zuv check src/main.zv
+zuv build src/main.zv --release -o my_app.exe
+zuv build math.zv --cdylib -o math.dll
+zuv test
+zuv checkall
 ```
-
-> **Note:** command-line subcommands such as `zuv build` and `zuv test` are not implemented yet —
-> builds go through the compiler entry point above.
 
 ## Editor support
 
-Install the [Zuv Developer Tools & LSP](https://github.com/zuv-lang/zuv-tools) for VS Code syntax
-highlighting and language-server features.
+Install the Zuv VS Code extension (`zuv-lang.vscode-zuv`) from `zuv-lang/zuv-tools` for `.zv` syntax highlighting and editor integration.
