@@ -39,5 +39,7 @@ main {
 
 - **Getting Started**: Installation & CLI, Quick Start
 - **Language**: Language Tour, Types & Operators, Functions & Generics, Memory Safety, Error Handling & Meta, Concurrency & Async
-- **Ecosystem**: Modules & C FFI, Standard Library & Systems
+- **Deep Dive**: Syntax & Scoping, Comments & Logging, Numbers & BigInt, Strings & Templates, Arrays, Conditions, Pattern Matching (`sw`), Loops & Iteration, Objects & `obj` Types, Destructuring/Spread/Rest, Globals (`glb`), Operators & Precedence
+- **Ecosystem**: Modules & C FFI
+- **Standard Library**: Overview + dedicated pages for `str`, `arr`, `fs`, `os`, `time`, `math`, `debug`, `net`/`dns`/`http`, `ipc`/`mmap`, `term`/`pty`, and `os/signal`
 - **Internals & Community**: Compiler Architecture & Diagnostics, Contributing

@@ -10,6 +10,8 @@ This page walks through everyday Zuv syntax verified directly against the test s
 
 ## Comments and logging
 
+*Deep dive: [Comments & Logging](/docs/comments-and-logging/).*
+
 ```zv
 x = 10 // End-of-line comment
 y = x + /* inline comment */ 20
@@ -22,6 +24,8 @@ err "Error log"
 ```
 
 ## Conditionals (`if` / `els if` / `els`)
+
+*Deep dive: [Conditions](/docs/conditions/).*
 
 Parentheses around conditions and braces around single-statement bodies are optional:
 
@@ -39,6 +43,8 @@ if x < 0 prnt "negative" els prnt "non-negative"
 ```
 
 ## Loops (`wh`, `fr`, `in`, `of`, `brk`, `cont`)
+
+*Deep dive: [Loops & Iteration](/docs/loops/).*
 
 ```zv
 // While loop (single-statement braces optional)
@@ -79,6 +85,8 @@ fr idx, el in nums {
 
 ## Pattern matching (`sw`)
 
+*Deep dive: [Pattern Matching (sw)](/docs/pattern-matching/).*
+
 Use `sw` as a statement or expression with block or single-expression arms and `_` as the wildcard:
 
 ```zv
@@ -111,6 +119,8 @@ sw status {
 
 ## Arrays
 
+*Deep dive: [Arrays](/docs/arrays/) · Standard library: [Arrays (`std/arr`)](/docs/std-arr/).*
+
 ```zv
 empty = []
 nums = [10, 20, 30]
@@ -129,6 +139,8 @@ numbers: num[] = [1, 2, 3]
 ```
 
 ## Strings and templates
+
+*Deep dive: [Strings & Templates](/docs/strings/) · Standard library: [Strings (`std/str`)](/docs/std-str/).*
 
 Double quotes, single quotes, and backtick template strings (multiline + `${...}` interpolation) are supported. Adding strings and numbers coerces automatically:
 
@@ -155,6 +167,8 @@ lg 5 + " cats"
 ```
 
 ## Objects, `obj`, methods, and `new`
+
+*Deep dive: [Objects & obj Types](/docs/objects/).*
 
 Anonymous objects and shorthand fields:
 
@@ -196,6 +210,8 @@ lbl = u2.fullLabel // zero-arg method without ()
 
 ## Destructuring, spread, and rest
 
+*Deep dive: [Destructuring, Spread & Rest](/docs/destructuring-and-spread/).*
+
 ```zv
 { name, age } = u
 [first, second] = coords
@@ -207,6 +223,8 @@ admin = { ...user, role: "admin" }
 ```
 
 ## Global variables and `glb`
+
+*Deep dive: [Global Variables & glb](/docs/globals/).*
 
 Top-level variables are accessible inside functions, and `glb` provides a shared global object:
 
